@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Optional voice input for SpatialAgentController commands -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- XR / Spatial Computing hardware features (optional so standard Android & PICO Emulator both install cleanly) -->
+    <uses-feature
+        android:name="android.hardware.vr.headtracking"
+        android:required="false"
+        android:version="1" />
+    <uses-feature
+        android:name="picovr.software.handtracking"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SpatialFlow">
+
+        <!-- PICO Spatial / XR Manifest Metadata -->
+        <meta-data
+            android:name="pvr.app.type"
+            android:value="vr" />
+        <meta-data
+            android:name="pvr.display.refresh_rate"
+            android:value="90" />
+        <meta-data
+            android:name="pvr.app.splash"
+            android:value="0" />
+        <meta-data
+            android:name="com.picoxr.spatial.panel.default_width_meters"
+            android:value="1.2" />
+        <meta-data
+            android:name="com.picoxr.spatial.panel.default_height_meters"
+            android:value="0.78" />
+        <meta-data
+            android:name="com.picoxr.spatial.passthrough.enabled"
+            android:value="true" />
+        <meta-data
+            android:name="com.picoxr.spatial.handtracking.enabled"
+            android:value="true" />
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- PICO XR Launcher category -->
+                <category android:name="com.picoxr.intent.category.SPATIAL_APP" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
