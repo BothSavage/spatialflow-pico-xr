@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 build/
 .gradle/
+local.properties
+dist/
+*.apk
